@@ -1,0 +1,36 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "POST",
+    "urlPath": "/wireMock/elm/nafath",
+    "headers": {
+      "local": { "matches": "^(AR|EN)$" },
+      "requestId": { "matches": ".*" }
+    },
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.nationalId)]" },
+      { "matchesJsonPath": "$[?(@.service)]" }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "bodyFileName": "elm/nafath_response.json",
+    "headers": { "Content-Type": "application/json" },
+    "transformers": ["response-template"]
+  },
+  "postServeActions": {
+    "webhook": {
+      "method": "POST",
+      "url": "http://localhost:8085/api/v1/nafath/callback",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{ \"transactionId\": \"{{originalRequest.headers.requestId}}\", \"status\": \"COMPLETED\"  }",
+      "transformers": ["response-template"],
+      "delay": {
+        "type": "fixed",
+        "milliseconds": 2000
+      }
+    }
+  }
+}

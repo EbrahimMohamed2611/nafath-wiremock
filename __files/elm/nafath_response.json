@@ -1,0 +1,4 @@
+{
+  "randomNumber": "{{randomInt lower=1 upper=99}}",
+  "transactionId": "{{request.headers.requestId}}"
+}
